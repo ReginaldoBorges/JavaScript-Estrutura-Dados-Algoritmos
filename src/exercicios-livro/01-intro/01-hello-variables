@@ -1,0 +1,42 @@
+// path: src/exercicios-livro/01-intro/01-hello-variables
+
+function helloVariables(opcao) {
+  switch (opcao) {
+    case 1: // Imprime "Hello, World!" no console
+      console.log("Hello, World!");
+      break;
+    case 2: // Declaração de variáveis com diferentes tipos de dados
+      const price = 1.5; // number'
+      const publisher = "Packt"; // string
+      const javaScriptBook = true;
+      const nullVar = null; // null
+      let und; // undefined
+
+      console.log("price: " + price);
+      console.log("publisher: " + publisher);
+      console.log("javaScriptBook: " + javaScriptBook);
+      console.log("nullVar: " + nullVar);
+      console.log("und: " + und);
+      break;
+    case 3: // Operadores de igualdade
+      console.log("1 == '1': " + (1 == "1")); // true - comparação frouxa, não verifica o tipo
+      console.log("1 === '1': " + (1 === "1")); // false - comparação estrita, verifica o tipo
+      console.log("0 == false: " + (0 == false)); // true - comparação frouxa, não verifica o tipo
+      console.log("0 === false: " + (0 === false)); // false - comparação estrita, verifica o tipo
+      let person1 = { name: "Alice" };
+      let person2 = { name: "Alice" };
+      console.log("person1 == person2: " + (person1 === person2)); // false - objetos diferentes na memória
+      console.log(
+        "JSON.stringify(person1) === JSON.stringify(person2): " +
+          (JSON.stringify(person1) === JSON.stringify(person2))
+      ); // true
+      break;
+    default:
+      console.log("Opção inválida. Por favor, escolha a opção 1, 2 ou 3.");
+  }
+}
+
+// Exemplo de uso da função
+const args = process.argv.slice(2).map(Number); // Obtém argumentos da linha de comando como números
+const opcaoArg = args[0]; // Argumento passado para a função
+helloVariables(opcaoArg);
